@@ -1,0 +1,65 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>API Tester</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 40px;
+            background: #f4f4f4;
+        }
+
+        button {
+            padding: 10px 20px;
+            cursor: pointer;
+            background: #2563eb;
+            color: white;
+            border: none;
+            border-radius: 5px;
+        }
+
+        #response {
+            margin-top: 20px;
+            padding: 15px;
+            background: white;
+            border-radius: 5px;
+            white-space: pre-wrap;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>API Tester</h1>
+
+    <button onclick="callAPI()">Hit API</button>
+
+    <div id="response">Response will appear here...</div>
+
+    <script>
+        async function callAPI() {
+            const output = document.getElementById("response");
+
+            output.textContent = "Loading...";
+
+            try {
+                const response = await fetch(
+                    "http://localhost:3000/api/data"
+                );
+
+                const data = await response.json();
+
+                output.textContent = JSON.stringify(data.message, null, 2);
+
+            } catch (error) {
+                output.textContent = "Error: " + error.message;
+            }
+        }
+    </script>
+
+</body>
+</html>
