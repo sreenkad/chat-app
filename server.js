@@ -9,7 +9,7 @@ app.get("/", (req, res) => {
 
 app.get("/api/data", (req, res) =>{
     res.json({
-        message: "Hello from Express!",
+        message: "Hello from kunju!",
         status: "success",
         data: {
             name: "Kunju",
