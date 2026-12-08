@@ -2,15 +2,8 @@ const express = require("express")
 const app = express();
 
 app.get("/", (req, res) => {
-    //res.sendFile(__dirname + "/public/index.html");
-    res.json({
-        message: "Hello from Express!",
-        status: "success",
-        data: {
-            name: "Kunju",
-            role: "Student"
-        }
-    });
+    res.sendFile(__dirname + "/public/index.html");
+    
 });
 
 
