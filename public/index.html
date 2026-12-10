@@ -6,58 +6,33 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>API Tester</title>
 
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            padding: 40px;
-            background: #f4f4f4;
-        }
-
-        button {
-            padding: 10px 20px;
-            cursor: pointer;
-            background: #2563eb;
-            color: white;
-            border: none;
-            border-radius: 5px;
-        }
-
-        #response {
-            margin-top: 20px;
-            padding: 15px;
-            background: white;
-            border-radius: 5px;
-            white-space: pre-wrap;
-        }
-    </style>
 </head>
 
 <body>
 
-    <h1>API Tester</h1>
+    <h1>chat app</h1>
+    <input type="text" id="name" placeholder="Enter your name">
 
-    <button onclick="callAPI()">Hit API</button>
-
-    <div id="response">Response will appear here...</div>
+    <input type="text" id="txt" placeholder="Enter your message">
+    <button onclick="sendmessage()"> send</button>
 
     <script>
-        async function callAPI() {
-            const output = document.getElementById("response");
+        const socket = new WebSocket('ws://localhost:3000');
 
-            output.textContent = "Loading...";
+        socket.onopen = () => {
+                console.log("Connected!");
+            };
 
-            try {
-                const response = await fetch(
-                    "/api/data"
-                );
-
-                const data = await response.json();
-
-                output.textContent = JSON.stringify(data.message, null, 2);
-
-            } catch (error) {
-                output.textContent = "Error: " + error.message;
-            }
+            socket.onmessage = (event) => {
+                console.log("Server says:", event.data);
+            };
+        async function sendmessage(){
+            const text = document.getElementById('txt').value;
+            const username =document.getElemntById('name').value;
+            socket.send(JSON.stringify({
+                username: username,
+                message: text
+            }))
         }
     </script>
 
